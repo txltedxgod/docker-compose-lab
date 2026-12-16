@@ -1,5 +1,7 @@
 # docker-compose-lab
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Complete, ready-to-run self-hosted **Observability Stack** with Prometheus, Grafana, Loki, Promtail, Node Exporter, and Alertmanager in **Docker Compose**.
 
 [![Docker Compose](https://img.shields.io/badge/Docker_Compose-v2-2496ED?style=flat-square&logo=docker)](https://docker.com)
