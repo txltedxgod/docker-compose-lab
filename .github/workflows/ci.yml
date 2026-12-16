@@ -1,4 +1,4 @@
-name: Lint & Validate CI
+name: Compose & Config Validation
 
 on:
   push:
@@ -11,6 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate syntax
+
+      - name: Validate Docker Compose manifest
+        run: docker compose config -q
+
+      - name: Validate YAML and JSON configs
         run: |
-          echo "Validating syntax and manifests..."
+          pip install pyyaml
+          python3 - <<'EOF'
+          import json, yaml
+          from pathlib import Path
+
+          for p in Path('.').rglob('*.y*ml'):
+              if '.github' in p.parts:
+                  continue
+              yaml.safe_load(p.read_text(encoding='utf-8'))
+
+          for p in Path('.').rglob('*.json'):
+              json.loads(p.read_text(encoding='utf-8'))
+
+          print("All YAML and JSON configuration files are valid.")
+          EOF
