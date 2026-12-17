@@ -2,37 +2,53 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/docker-compose-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/docker-compose-lab/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Локальний стек спостережуваності на **Docker Compose**: **Prometheus**, **Grafana**, **Loki**, **Promtail**, **Alertmanager** та **Node Exporter**.
+
+## Ключові особливості
+
+- **Чітка структура на -** — основні компоненти зосереджені в `alertmanager/ (alertmanager.yml)`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
 
 ---
 
-## Сервіси стеку
+## Архітектура
 
-| Сервіс | Порт | Конфігурація |
-| :--- | :--- | :--- |
-| Grafana | `3000` | `grafana/provisioning/` |
-| Prometheus | `9090` | `prometheus/prometheus.yml`, `prometheus/alerts.yml` |
-| Alertmanager | `9093` | `alertmanager/alertmanager.yml` |
-| Loki | `3100` | `loki/loki-config.yaml` |
-| Promtail | — | `promtail/promtail-config.yaml` |
-| Node Exporter | `9100` | — |
+```mermaid
+flowchart LR
+    CFG[Шаблони та змінні] --> TOOL[IaC / Валідація CLI]
+    TOOL --> INFRA[Цільове середовище]
+```
+
+## Структура проєкту
+
+```text
+alertmanager/ (alertmanager.yml)
+docker-compose.yml
+grafana/ (provisioning)
+loki/ (loki-config.yaml)
+prometheus/ (alerts.yml, prometheus.yml)
+promtail/ (promtail-config.yaml)
+```
 
 ## Швидкий старт
 
 ```bash
-docker compose config -q
 docker compose up -d
-docker compose ps
 ```
 
-Відкрийте Grafana на `http://localhost:3000` (попередньо налаштовані джерела даних Prometheus і Loki та дашборд `Observability Lab Overview`) і Prometheus на `http://localhost:9090`.
-
-> **Примітка**: У `alertmanager/alertmanager.yml` вказано тестовий webhook (`http://localhost:5000/webhook`). Замініть його на реальну адресу перед використанням алертів.
-
-## Зупинка та очищення
+### Docker Compose
 
 ```bash
-docker compose down -v
+docker compose up --build
+```
+
+## Тестування
+
+```bash
+docker compose config -q
 ```
 
 ## Ліцензія
